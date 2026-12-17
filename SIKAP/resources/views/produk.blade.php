@@ -2451,6 +2451,124 @@ textarea.form-control { min-height: 78px; }
     stroke: currentColor !important;
 }
 
+/* =====================================================
+   MOBILE CARD VIEW — KHUSUS LAYAR HP (MAX 700PX)
+   Menghilangkan horizontal scroll pada tabel Data Menu
+   tanpa mengubah tampilan desktop.
+===================================================== */
+@media (max-width: 700px) {
+    .product-page .table-scroll {
+        overflow-x: visible !important;
+        padding: 10px !important;
+    }
+
+    .product-page .product-table {
+        min-width: 0 !important;
+        width: 100% !important;
+        display: block !important;
+    }
+
+    .product-page .product-table thead {
+        display: none !important;
+    }
+
+    .product-page .product-table tbody {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .product-page .product-table tbody tr {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px 10px !important;
+        padding: 13px !important;
+        border: 1px solid rgba(207, 237, 215, .20) !important;
+        border-radius: 12px !important;
+        background: #1D4733 !important;
+        box-shadow: 0 4px 12px rgba(10, 30, 20, .18) !important;
+    }
+
+    .product-page .product-table tbody td {
+        display: block !important;
+        width: auto !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+
+    /* Sembunyikan kolom No. di mode kartu HP */
+    .product-page .product-table tbody td.number-cell {
+        display: none !important;
+    }
+
+    /* Nama Menu & Avatar full width di baris paling atas */
+    .product-page .product-table tbody td:nth-child(2) {
+        width: 100% !important;
+        padding-bottom: 9px !important;
+        border-bottom: 1px solid rgba(207, 237, 215, .14) !important;
+    }
+
+    .product-page .product-name {
+        font-size: 13px !important;
+        white-space: normal !important;
+    }
+
+    .product-page .product-description {
+        white-space: normal !important;
+    }
+
+    /* Baris bawah: Kategori, Harga, Status, Tanggal & Aksi tertata rapi */
+    .product-page .product-table tbody td:nth-child(3) {
+        order: 2;
+    }
+
+    .product-page .product-table tbody td:nth-child(4) {
+        order: 1;
+    }
+
+    .product-page .product-table tbody td:nth-child(5) {
+        order: 3;
+    }
+
+    .product-page .product-table tbody td:nth-child(6) {
+        order: 4;
+        width: 100% !important;
+        padding-top: 4px !important;
+    }
+
+    .product-page .product-table tbody td:nth-child(7) {
+        order: 5;
+        width: 100% !important;
+        padding-top: 9px !important;
+        border-top: 1px solid rgba(207, 237, 215, .14) !important;
+    }
+
+    .product-page .action-group {
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .product-page .action-group form {
+        flex: 1 1 0 !important;
+    }
+
+    .product-page .action-btn {
+        flex: 1 1 0 !important;
+        width: 100% !important;
+        height: 36px !important;
+        border-radius: 8px !important;
+    }
+
+    /* Empty state tetap full width dan rapi di tengah */
+    .product-page .product-table tbody td.empty-state {
+        width: 100% !important;
+        padding: 32px 14px !important;
+    }
+}
+
 </style>
 
 
@@ -2753,7 +2871,7 @@ textarea.form-control { min-height: 78px; }
             <div class="table-count">
                 Menampilkan
                 {{ $menus->firstItem() ?? 0 }}
-                - {{ $menus->lastItem() ?? 0 }}
+- {{ $menus->lastItem() ?? 0 }}
                 dari {{ $menus->total() }} menu
             </div>
 
