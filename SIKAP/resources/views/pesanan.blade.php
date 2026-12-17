@@ -786,8 +786,6 @@
 
     .op-empty strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 6px; }
 
-
-
     /* FORM PESANAN BARU: IDENTITAS VISUAL TERPISAH DARI DAFTAR PESANAN */
     .op-create-panel {
         border: 1px solid #C9DCCB;
@@ -940,7 +938,6 @@
     @media(max-width:420px) {
         .op-create-panel .op-menu { min-width: 76px; }
     }
-
 
     /* =========================================================
        LUXE COFFEE POS — KHUSUS KARTU DAFTAR PESANAN
@@ -1268,7 +1265,6 @@
         .orders-page .op-card:hover { transform: none; }
     }
 
-
     /* PIN DITAMPILKAN DI DALAM HALAMAN, BUKAN POP-UP BROWSER */
     .op-pin-overlay {
         position: fixed;
@@ -1339,7 +1335,6 @@
     }
 
     .op-pin-actions button { flex: 1; }
-
 
     /* =========================================================
        SIKAP COFFEE — PESANAN PAGE
@@ -1631,6 +1626,106 @@
         }
     }
 
+    /* =========================================================
+       MOBILE POLISH — KHUSUS LAYAR HP (TIDAK MENGUBAH DESKTOP)
+       ========================================================= */
+    @media (max-width: 700px) {
+        /* 1. KPI: Total Penjualan lebar penuh, sisanya 2 kolom rapi */
+        .orders-page .op-summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 8px !important;
+        }
+        .orders-page .op-stat {
+            min-height: 64px !important;
+            padding: 10px 11px !important;
+        }
+        .orders-page .op-stat.stat-sales {
+            grid-column: 1 / -1;
+        }
+        .orders-page .op-stat-value {
+            font-size: 15px !important;
+        }
+
+        /* 2. Toolbar & Filter: Tombol penuh dan mudah ditekan */
+        .orders-page .op-toolbar {
+            gap: 10px !important;
+        }
+        .orders-page .op-filter-form {
+            width: 100% !important;
+            padding: 8px !important;
+            gap: 8px !important;
+        }
+        .orders-page .op-search {
+            width: 100% !important;
+            min-height: 38px;
+            font-size: 12px;
+        }
+        .orders-page .op-status-filters {
+            width: 100% !important;
+            overflow-x: auto;
+        }
+        .orders-page .op-filter {
+            flex: 1 1 0;
+            padding: 9px 6px !important;
+            font-size: 10px !important;
+        }
+        .orders-page .op-filter-form .op-btn {
+            width: 100% !important;
+            min-height: 40px;
+            justify-content: center;
+        }
+
+        /* 3. Form Pesanan Baru: Grid menu 2 kolom simetris */
+        .orders-page .op-create-panel .op-menu-grid {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 7px !important;
+        }
+        .orders-page .op-create-panel .op-menu {
+            width: 100% !important;
+            min-width: 0 !important;
+            min-height: 54px !important;
+            padding: 8px 9px !important;
+        }
+        .orders-page .op-create-panel .op-menu strong {
+            font-size: 11px !important;
+        }
+        .orders-page .op-create-panel .op-menu span:not(.op-menu-mark) {
+            font-size: 10px !important;
+        }
+        .orders-page .op-selected-row {
+            grid-template-columns: minmax(0, 1fr) auto !important;
+            gap: 8px !important;
+        }
+        .orders-page .op-selected-row .op-remove {
+            grid-column: 2;
+            justify-self: end;
+        }
+
+        /* 4. Kartu Pesanan: Pembayaran & Edit tidak terpotong */
+        .orders-page .op-card > .op-card-top {
+            padding: 11px 12px !important;
+        }
+        .orders-page .op-badges {
+            max-width: 50%;
+        }
+        .orders-page .op-edit-payment-row {
+            grid-template-columns: 1fr 1fr !important;
+            gap: 8px !important;
+        }
+        .orders-page .op-edit-payment-row .op-edit-remove {
+            grid-column: 1 / -1;
+            width: 100%;
+            min-height: 34px;
+        }
+        .orders-page .op-card > .op-card-actions {
+            flex-wrap: wrap;
+        }
+        .orders-page .op-card-actions .op-btn {
+            min-height: 36px !important;
+            font-size: 10px !important;
+        }
+    }
 </style>
 
 <div class="orders-page">
@@ -2178,7 +2273,6 @@
         </div>
     @endif
 </div>
-
 
 <div class="op-pin-overlay" id="opPinOverlay" aria-hidden="true">
     <div class="op-pin-dialog" role="dialog" aria-modal="true" aria-labelledby="opPinTitle">
